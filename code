@@ -1,0 +1,26 @@
+const int pushbtn = 10;
+const int buzzer = 11;
+const int led = 12;
+ int state = 0;
+void setup() {
+  // put your setup code here, to run once:
+pinMode (pushbtn, INPUT_PULLUP);
+pinMode (buzzer, OUTPUT);
+pinMode (led, OUTPUT);
+
+Serial.begin(9600);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+state = digitalRead(pushbtn);
+if (state == HIGH){
+ digitalWrite(buzzer, state);
+ digitalWrite(led, state);
+ delay (3000);
+} else {
+ digitalWrite(buzzer, LOW);
+ digitalWrite(led, LOW);
+}
+
+}
