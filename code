@@ -15,12 +15,14 @@ void loop() {
   // put your main code here, to run repeatedly:
 state = digitalRead(pushbtn);
 if (state == HIGH){
- digitalWrite(buzzer, state);
- digitalWrite(led, state);
- delay (3000);
+ digitalWrite(buzzer, HIGH);
+ digitalWrite(led, HIGH);
+ Serial.println("watch out");
+
 } else {
  digitalWrite(buzzer, LOW);
  digitalWrite(led, LOW);
+ Serial.println("No one is on door");
 }
-
+delay(2000);
 }
